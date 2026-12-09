@@ -1,0 +1,72 @@
+.parcours {
+  margin: 8px 0 32px;
+  max-width: 420px;
+}
+@media screen and (max-width: 1170px) {
+  .parcours {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+.parcours_line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 12px;
+}
+.parcours_line::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #45c3fe 0%, #6e4ffc 55%, transparent 100%);
+  transform: translateY(-50%);
+}
+.parcours_dot {
+  position: relative;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg-color);
+  border: 2px solid #45c3fe;
+}
+.parcours_dot--current {
+  border-color: #6e4ffc;
+  background: linear-gradient(135deg, #45c3fe 0%, #6e4ffc 100%);
+}
+.parcours_arrow {
+  position: relative;
+  z-index: 1;
+  color: var(--other-color);
+  font-size: 1rem;
+  background: var(--bg-color);
+}
+.parcours_content {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 14px;
+}
+.parcours_step h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 4px;
+}
+.parcours_step p {
+  font-size: 0.82rem;
+  color: var(--other-color);
+  margin-bottom: 0;
+}
+.parcours_step--current h4 {
+  background: linear-gradient(135deg, #45c3fe 0%, #6e4ffc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.parcours_step--current p {
+  color: var(--ann-color);
+
+}

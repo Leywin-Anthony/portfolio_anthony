@@ -1,0 +1,182 @@
+/* ============= PROJETS — bascule en pilule (perso / BTS SIO / stage) ============== */
+.is-hidden {
+  display: none !important;
+}
+
+@keyframes projFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section_4 {
+  .proj_tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 3rem;
+    padding: 6px;
+    background: var(--bg-color);
+    border: 1px solid var(--alt-color);
+    border-radius: 999px;
+
+    @media screen and (max-width: 620px) {
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+      width: 100%;
+      border-radius: 1.7rem;
+    }
+  }
+
+  .proj_tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ann-color);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+
+    &:hover:not(.is-active) {
+      color: var(--text-color);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--text-color);
+      outline-offset: 2px;
+    }
+    &.is-active {
+      background: linear-gradient(135deg, #45c3fe 0%, #6e4ffc 100%);
+      color: #121212;
+      font-weight: 700;
+    }
+
+    .proj_count {
+      min-width: 22px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #2a2a2f;
+      color: var(--ann-color);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    &.is-active .proj_count {
+      background: rgba(18, 18, 18, 0.18);
+      color: #121212;
+    }
+  }
+
+  .proj_tabs ~ .part_container {
+    margin-top: 3rem;
+  }
+
+  .part_container .conainer:not(.is-hidden),
+  .docs_container:not(.is-hidden) {
+    animation: projFade 0.5s ease;
+  }
+
+  /* carte sans capture : même ratio que les images des projets */
+  .img_placeholder {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1740 / 1308;
+    background: linear-gradient(135deg, #2a2a31 0%, #17171b 100%);
+    color: var(--other-color);
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .proj_tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  /* documents de stage */
+  .docs_container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 900px;
+    margin-top: 3rem;
+  }
+  .doc_row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 24px 28px;
+    background: var(--bg-color);
+    border-radius: 1.7rem;
+    color: var(--text-color);
+    text-decoration: none;
+
+    &:hover .doc_arrow {
+      transform: scale(1.1) translateY(4px);
+    }
+  }
+  .doc_icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--alt-color);
+    border-radius: 16px;
+    color: #45c3fe;
+    font-size: 26px;
+  }
+  .doc_text {
+    flex: 1 1 220px;
+    min-width: 0;
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+    }
+    p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ann-color);
+    }
+  }
+  .doc_action {
+    font-size: 0.9rem;
+    color: var(--ann-color);
+  }
+  .doc_arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 1.7rem;
+    background: linear-gradient(135deg, #45c3fe 0%, #6e4ffc 100%);
+    color: #121212;
+    font-size: 22px;
+    transition: transform 0.5s ease;
+  }
+}

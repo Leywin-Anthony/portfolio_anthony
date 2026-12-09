@@ -1,0 +1,190 @@
+/* ============= CERTIFICATIONS — bento ============== */
+.section_certif {
+  background: var(--bg-color);
+  padding-top: 0;
+  min-height: auto;
+
+  .certif_bento {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(200px, auto);
+    gap: 16px;
+
+    @media screen and (max-width: 800px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .certif_tile {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px;
+    background: var(--second-bg-color);
+    border: 1px solid var(--alt-color);
+    border-radius: 1.7rem;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: transform 0.35s ease, border-color 0.35s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  .certif_tile--main {
+    grid-column: span 2;
+    grid-row: span 2;
+    padding: 36px;
+    gap: 32px;
+
+    @media screen and (max-width: 800px) {
+      grid-column: auto;
+      grid-row: auto;
+    }
+    @media screen and (max-width: 500px) {
+      padding: 28px;
+    }
+  }
+
+  .certif_eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--other-color);
+  }
+
+  .certif_head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    h3 {
+      margin: 0;
+      font-family: "switzer-bold";
+      font-size: 2.5rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+
+      @media screen and (max-width: 500px) {
+        font-size: 1.7rem;
+      }
+    }
+
+    p {
+      max-width: 420px;
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--ann-color);
+    }
+  }
+
+  .certif_oc {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 12px;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.25s ease;
+
+    span {
+      display: inline-block;
+      font-size: 1.7rem;
+      color: #45c3fe;
+      transition: transform 0.25s ease;
+    }
+
+    &:hover {
+      color: #45c3fe;
+
+      span {
+        transform: translate(4px, -4px);
+      }
+    }
+  }
+
+  .certif_pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      box-sizing: border-box;
+      padding: 0 20px;
+      border: 1px solid var(--alt-color);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-color);
+    }
+  }
+
+  .certif_stat {
+    grid-column: span 1;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 36px;
+    border-radius: 1.7rem;
+    background: linear-gradient(135deg, #45c3fe 0%, #6e4ffc 100%);
+    color: #121212;
+
+    @media screen and (max-width: 800px) {
+      grid-column: auto;
+    }
+
+    .certif_eyebrow {
+      color: #121212;
+      font-weight: 600;
+    }
+
+    .certif_count {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+
+      strong {
+        font-family: "switzer-bold";
+        font-size: 5rem;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+
+      span {
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .certif_body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .certif_name {
+      font-family: "switzer-bold";
+      font-size: 1.4rem;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--ann-color);
+    }
+  }
+}
